@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_2/history_screen.dart';
+import 'package:flutter_application_2/mood.dart';
 
 void main() {
   runApp(const MyApp());
@@ -25,6 +27,28 @@ class _HomepageState extends State<Homepage> {
   String moodtext = "";
   int? selectemoji;
 
+  List<Mood> moods = [];
+
+  void onEmojiTap(String emoji){
+    setState(() {
+      if (emoji == "😊") {
+        moodtext = "You are doing great today!";
+        selectemoji = 1;
+      }
+      if (emoji == "😑") {
+        moodtext = "You are doing well today.";
+        selectemoji = 2;
+      }
+      if (emoji == "😢") {
+        moodtext = "You need to rest today.";
+        selectemoji = 3;
+      }
+      checkin++;
+      moods.add(Mood(emoji: emoji, note: moodtext, date: DateTime.now().toString()));
+      
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -32,6 +56,13 @@ class _HomepageState extends State<Homepage> {
         title: Text("Daily Mood Picker"),
         backgroundColor: Colors.amber,
         centerTitle: true,
+        actions: [
+          IconButton(onPressed: () {
+            Navigator.push(
+              context, 
+              MaterialPageRoute(builder: (c) => HistoryScreen(moods)),);
+          }, icon: Icon(Icons.history))
+        ],
       ),
       body: Container(
         padding: EdgeInsets.all(20),
@@ -53,11 +84,7 @@ class _HomepageState extends State<Homepage> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 GestureDetector(
-                  onTap: () => setState(() {
-                    checkin++;
-                    moodtext="You are doing great today!";
-                    selectemoji = 1;
-                  }),
+                  onTap: () => onEmojiTap("😊"),
                   child: Container(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
@@ -71,11 +98,7 @@ class _HomepageState extends State<Homepage> {
                 SizedBox(width: 24),
 
                 GestureDetector(
-                  onTap: () => setState(() {
-                    checkin++;
-                    moodtext="You are doing well today.";
-                    selectemoji=2;
-                  }),
+                  onTap: () => onEmojiTap("😑"),
                   child: Container(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
@@ -88,11 +111,7 @@ class _HomepageState extends State<Homepage> {
                 ),
                 SizedBox(width: 24),
                 GestureDetector(
-                  onTap: () => setState(() {
-                    checkin++;
-                    moodtext="You need to rest today.";
-                    selectemoji=3;
-                  }),
+                  onTap: () => onEmojiTap("😢"),
                   child: Container(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,

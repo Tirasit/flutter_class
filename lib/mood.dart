@@ -5,3 +5,4 @@ class Mood {
 
   Mood({required this.emoji, required this.note, required this.date});
 }
+

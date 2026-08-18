@@ -9,7 +9,7 @@ class HistoryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text("History")),
-      body: ListView.builder(
+      body: moods.isEmpty ? Center(child: Text("No check-ins yet.")): ListView.builder(
         itemCount: moods.length,
         itemBuilder: (context, i) {
           final mood = moods[i];
